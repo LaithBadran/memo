@@ -4,11 +4,19 @@ import { loadSession } from "../../utils/storage";
 import { exportCSV, exportPDF } from "../../utils/export";
 
 export default function ResultsPage() {
-  const [results, setResults] = useState<any[]>([]);
+  type TrialResult = {
+    trial: number;
+    sequence: string[];
+    userResponse: string[];
+    correct: boolean;
+    responseTime: number;
+    timestamp: string;
+  };
+  const [results, setResults] = useState<TrialResult[]>([]);
 
   useEffect(() => {
-    const sessionResults = loadSession<any[]>("memory-test-results") || [];
-    setResults(sessionResults);
+  const sessionResults = loadSession<TrialResult[]>("memory-test-results", []);
+  setResults(sessionResults);
   }, []);
 
   function handleExportCSV() {

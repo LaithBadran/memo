@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,10 +29,10 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <nav aria-label="Main navigation" className="w-full flex justify-center bg-gray-100 border-b mb-6 py-3" role="navigation">
           <ul className="flex gap-6 text-lg font-medium" role="menubar">
-            <li role="none"><a href="/" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Home page">Home</a></li>
-            <li role="none"><a href="/test" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Test runner">Test</a></li>
-            <li role="none"><a href="/results" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Results dashboard">Results</a></li>
-            <li role="none"><a href="/settings" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Settings and presets">Settings</a></li>
+            <li role="none"><Link href="/" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Home page">Home</Link></li>
+            <li role="none"><Link href="/test" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Test runner">Test</Link></li>
+            <li role="none"><Link href="/results" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Results dashboard">Results</Link></li>
+            <li role="none"><Link href="/settings" className="hover:underline focus:outline-dashed focus:outline-2 focus:outline-blue-600" role="menuitem" tabIndex={0} aria-label="Settings and presets">Settings</Link></li>
           </ul>
         </nav>
         {children}

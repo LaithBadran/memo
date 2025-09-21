@@ -1,6 +1,6 @@
 // Number pattern formatter (e.g., XXX XXX XXX, XXX,XXX,XXX)
 export function formatNumberPattern(num: string, pattern: string): string {
-  let digits = num.replace(/\D/g, '');
+  const digits = num.replace(/\D/g, '');
   let result = '';
   let digitIdx = 0;
   for (let i = 0; i < pattern.length && digitIdx < digits.length; i++) {
