@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --cb-blue: #0072B2;
+  --cb-orange: #E69F00;
+  --cb-green: #009E73;
+  --cb-yellow: #F0E442;
+  --cb-pink: #CC79A7;
+  --cb-grey: #999999;
+  --cb-black: #000000;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px dashed var(--cb-blue);
+  outline-offset: 2px;
+}
